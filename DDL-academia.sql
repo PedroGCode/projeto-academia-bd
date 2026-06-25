@@ -1,5 +1,5 @@
 -- ============================================================
--- DDL - Sistema de Academia (MySQL 8+)
+-- DDL - Sistema de Academia
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS academia
@@ -16,7 +16,7 @@ CREATE TABLE instrutor (
   email          VARCHAR(100) UNIQUE,
   telefone       VARCHAR(20),
   especialidade  VARCHAR(50)
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE aluno (
   id_aluno         INT AUTO_INCREMENT PRIMARY KEY,
@@ -27,20 +27,20 @@ CREATE TABLE aluno (
   telefone         VARCHAR(20),
   endereco         VARCHAR(200),
   data_cadastro    DATE NOT NULL
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE modalidade (
   id_modalidade    INT AUTO_INCREMENT PRIMARY KEY,
   nome_modalidade  VARCHAR(50) NOT NULL,
   descricao        TEXT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE exercicio (
   id_exercicio    INT AUTO_INCREMENT PRIMARY KEY,
   nome_exercicio  VARCHAR(100) NOT NULL,
   grupo_muscular  VARCHAR(50),
   descricao       TEXT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE plano (
   id_plano       INT AUTO_INCREMENT PRIMARY KEY,
@@ -48,7 +48,7 @@ CREATE TABLE plano (
   descricao      TEXT,
   valor_mensal   DECIMAL(10,2) NOT NULL,
   duracao_meses  INT NOT NULL
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE matricula (
   id_matricula  INT AUTO_INCREMENT PRIMARY KEY,
@@ -63,7 +63,7 @@ CREATE TABLE matricula (
   CONSTRAINT fk_matricula_plano
     FOREIGN KEY (id_plano) REFERENCES plano (id_plano)
     ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE ficha_treino (
   id_ficha       INT AUTO_INCREMENT PRIMARY KEY,
@@ -78,7 +78,7 @@ CREATE TABLE ficha_treino (
   CONSTRAINT fk_ficha_instrutor
     FOREIGN KEY (id_instrutor) REFERENCES instrutor (id_instrutor)
     ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE pagamento (
   id_pagamento     INT AUTO_INCREMENT PRIMARY KEY,
@@ -90,7 +90,7 @@ CREATE TABLE pagamento (
   CONSTRAINT fk_pagamento_matricula
     FOREIGN KEY (id_matricula) REFERENCES matricula (id_matricula)
     ON UPDATE CASCADE ON DELETE CASCADE
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE ficha_exercicio (
   id_ficha       INT NOT NULL,
@@ -107,7 +107,7 @@ CREATE TABLE ficha_exercicio (
   CONSTRAINT fk_fichaex_exercicio
     FOREIGN KEY (id_exercicio) REFERENCES exercicio (id_exercicio)
     ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE matricula_modalidade (
   id_matricula   INT NOT NULL,
@@ -119,7 +119,7 @@ CREATE TABLE matricula_modalidade (
   CONSTRAINT fk_matmod_modalidade
     FOREIGN KEY (id_modalidade) REFERENCES modalidade (id_modalidade)
     ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+);
 
 CREATE TABLE instrutor_modalidade (
   id_instrutor   INT NOT NULL,
@@ -131,4 +131,4 @@ CREATE TABLE instrutor_modalidade (
   CONSTRAINT fk_insmod_modalidade
     FOREIGN KEY (id_modalidade) REFERENCES modalidade (id_modalidade)
     ON UPDATE CASCADE ON DELETE RESTRICT
-) ENGINE=InnoDB;
+);
